@@ -4,3 +4,8 @@ This repository packages an agent skill for project recall and interview practic
 Keep the learning loop optional and confined to the main interactive agent.
 Use Markdown for teaching judgment and Python's standard library for local state.
 Keep project data outside checkouts. Use synthetic examples in public files.
+
+Run `python3 -m unittest discover -s tests` from the repository root.
+The tests use temporary homes. Running the helper directly uses real local state.
+The role flag is supplied by the calling agent. Preserve the early worker exit
+and the atomic cooldown check when changing the helper.
