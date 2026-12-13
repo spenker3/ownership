@@ -9,3 +9,6 @@ Run `python3 -m unittest discover -s tests` from the repository root.
 The tests use temporary homes. Running the helper directly uses real local state.
 The role flag is supplied by the calling agent. Preserve the early worker exit
 and the atomic cooldown check when changing the helper.
+
+Keep visual guidance in the on-demand reference. The bundled experiment is
+self-contained and controls never write to the recall ledger.

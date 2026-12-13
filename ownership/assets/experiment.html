@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prediction exercise</title>
+<style>
+body{font:14px/1.5 Helvetica,Arial,sans-serif;color:var(--foreground,CanvasText)}
+p{margin:0 0 12px}
+label,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+input{width:100%;margin:8px 0 12px;accent-color:var(--foreground,CanvasText)}
+output{font:14px "Geist Mono",monospace}
+footer{border-top:1px solid var(--border,GrayText);padding-top:12px}
+button{font:inherit;color:var(--background,Canvas);background:var(--foreground,CanvasText);border:0;border-radius:4px;min-height:32px;padding:4px 12px;cursor:pointer}
+:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media(pointer:coarse){button,input{min-height:44px}}
+</style>
+<p id="prompt"></p>
+<label for="step"><span id="axis"></span><output id="value" for="step"></output></label>
+<input id="step" type="range" min="0">
+<footer><strong id="result" aria-live="polite"></strong><button type="button">Reveal</button></footer>
+<script>
+// Each row pairs a visible setting with its hidden consequence.
+const lesson = {
+  prompt: "A synthetic round trip earns 8 basis points before costs. With equal entry and exit fees, what remains after both fills?",
+  axis: "Fee per fill",
+  start: 2,
+  rows: Array.from({length: 9}, (_, fee) => [fee + " bp", "Net return " + (8 - 2 * fee) + " bp"])
+}
+const select = id => document.getElementById(id)
+const step = select("step")
+const button = document.querySelector("button")
+select("prompt").textContent = lesson.prompt
+select("axis").textContent = lesson.axis
+step.max = lesson.rows.length - 1
+step.value = lesson.start
+let revealed = false
+function draw() {
+  const [setting, result] = lesson.rows[step.value]
+  select("value").textContent = setting
+  step.setAttribute("aria-valuetext", setting)
+  select("result").textContent = revealed ? result : "Predict the result"
+  button.textContent = revealed ? "Reset" : "Reveal"
+}
+step.oninput = draw
+button.onclick = () => {
+  revealed = !revealed
+  if (!revealed) step.value = lesson.start
+  draw()
+}
+draw()
+</script>
+</html>

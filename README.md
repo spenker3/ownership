@@ -10,6 +10,14 @@ while it works on independent tasks. Otherwise it can ask after verification.
 Routine changes get no question. An answer earns brief feedback grounded in
 the project. Ignoring a question never blocks work.
 
+## Visual practice
+
+Try “show me how an order moves through this project” or “let me vary the fee
+before revealing net returns.” In T3 the agent can draw a diagram or render an
+interactive experiment inline. Simple prompts stay in text. Visual instructions
+load on demand and automatic questions share the existing cooldown. Controls
+work locally in the diagram. Answer in chat for feedback and review scheduling.
+
 ## Install locally
 
 Requires Python 3.9+, Git and a host that reads agent skills. From this checkout,

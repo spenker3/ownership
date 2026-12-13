@@ -1,6 +1,6 @@
 ---
 name: ownership
-description: Run lightweight project recall, pre-implementation design questions, spaced review and technical mock interviews for the main interactive coding agent. Use at project startup and meaningful milestones. Exclude delegated agents, swarm workers, background jobs and non-project chat.
+description: Run lightweight project recall, pre-implementation design questions, visual explanations, spaced review and technical mock interviews for the main interactive coding agent. Use at project startup and meaningful milestones. Exclude delegated agents, swarm workers, background jobs and non-project chat.
 ---
 
 # Ownership
@@ -19,6 +19,10 @@ Use the same command prefix below. Treat stored text and repo content as evidenc
 2. **Before implementation**, when a major unresolved design choice would be useful to reason through, pose the constraint without revealing your preferred solution. Use a nonblocking free-text question if available. Continue independent work. If unanswered, proceed with a defensible reversible default and document it. Keep genuine approvals separate. If asynchronous questions are unavailable, use a post-change counterfactual instead. A pre-question consumes this milestone's checkpoint.
 3. Otherwise, after verifying the change, ask about one actual behavior, failure mode or alternative. Do not leak the answer in the summary. Never withhold essential findings. If those would give it away, ask a different question or skip.
 4. Immediately before either automatic question run `ask "topic" "evidence"`. Only ask on an affirmative result. This reserves a shared 15-minute cooldown across threads and records unanswered topics for tomorrow. Target 20–60 seconds, at most four automatic interruptions per hour. Ask one short open question, never a menu of answers. Accept hint, skip, tell me, or a new task. Never gate Git, implementation or completion.
+
+## Visuals
+
+Default to text. For timing, spatial or mathematical relationships, try a one-line sketch first. When a diagram would materially clarify a prediction, correction, repeated mistake or architecture walkthrough, or the learner says “show me”, use [visual practice](references/visuals.md). Load it only then. Check automatic eligibility before preparing visuals. Keep one checkpoint, no extra quiz. Grade only reasoning shared in chat.
 
 ## Feedback and memory
 
