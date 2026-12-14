@@ -1,7 +1,9 @@
 # Ownership
 
 This repository packages an agent skill for project recall and interview practice.
-Keep the learning loop optional and confined to the main interactive agent.
+Keep the learning loop opt-in (an explicit prompt request or a project opt-in) and
+confined to the main interactive agent. Optimize for learning efficiency: scale
+teaching to novelty and demonstrated knowledge, never block development.
 Use Markdown for teaching judgment and Python's standard library for local state.
 Keep project data outside checkouts. Use synthetic examples in public files.
 
@@ -12,7 +14,7 @@ and the atomic cooldown check when changing the helper.
 
 `ownership/SKILL.md` holds the always-loaded rules. Keep detailed procedures in
 `ownership/references/` and load them on demand: `teaching.md` for ground-up
-project lessons, `questions.md`, `interview.md` and `visuals.md` for the rest.
+and learn-while-building lessons, `questions.md`, `interview.md` and `visuals.md` for the rest.
 Teach before testing: recall prompts follow the guided Feynman loop in SKILL.md.
 
 Keep visual guidance in the on-demand reference. The bundled experiment is

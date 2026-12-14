@@ -24,6 +24,12 @@ and what the results show. Each short step ends with a check, and later checks
 build on earlier ones. Routine data gathering and cleaning are skipped unless
 they matter in an interview. It ends with your own two-minute explanation.
 
+Try “teach me as we build this.” Before a consequential step the agent briefly
+teaches the foundations it needs and asks you to weigh a tradeoff or predict
+the result. It then implements, and reviews the actual code, tests, surprises
+and results with you. Simple ideas take a few sentences. Routine work and
+things you already know are skipped. Finished work is taught retrospectively.
+
 ## Visual practice
 
 Try “show me how an order moves through this project” or “let me vary the fee
@@ -42,13 +48,17 @@ mkdir -p ~/.agents/skills
 test ! -e ~/.agents/skills/ownership && cp -R ownership ~/.agents/skills/
 ```
 
-For Claude Code, use `~/.claude/skills` instead. To enable automatic use, put
-the following in your user-level agent instructions and start a fresh session:
+For Claude Code, use `~/.claude/skills` instead. The skill is off by default.
+Enable it for one session by asking in your prompt, or for a project by adding
+to its AGENTS.md or CLAUDE.md:
 
-> In every project, the main interactive agent should load the installed
-> ownership skill and run its init at startup unless the project opts out.
-> Follow it through design, implementation and feedback. Delegated agents,
-> swarm workers and background tasks must skip the skill and its storage entirely.
+> Use the `ownership` skill for this project.
+
+To make that rule hold, put the following in your user-level agent instructions:
+
+> The ownership skill is off by default. Only the main interactive agent loads
+> it, and only when the prompt or the project's AGENTS.md or CLAUDE.md opts in.
+> Delegated agents, swarm workers and background tasks skip it and its storage.
 
 ## Use
 
