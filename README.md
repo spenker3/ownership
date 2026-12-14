@@ -1,14 +1,28 @@
 # Ownership
 
-A coding agent skill for learning to defend the systems you build with AI.
-Keep working while the agent asks one short question about a consequential choice.
+A coding agent skill for learning to understand and defend the systems you build with AI.
+Ask it to teach a project from the ground up, or keep working while it explains
+and quizzes consequential choices as they happen.
 
 > We selected the best result out of 200 backtests. What evidence would make you trust it on new data?
 
-Before a major design decision, the agent can ask you to reason from constraints
-while it works on independent tasks. Otherwise it can ask after verification.
-Routine changes get no question. An answer earns brief feedback grounded in
-the project. Ignoring a question never blocks work.
+The agent teaches before it tests. It defines unfamiliar terms, models and domain
+mechanics in plain language, ties them to the actual code and results, then asks.
+After verifying a change it explains what was built, then runs a guided Feynman
+loop on one decision: you explain it in plain language as if to a beginner, it
+probes one gap, scaffolds it if needed, and you re-explain it in your own words
+before applying it to a changed scenario. Before a major design
+decision it asks you to reason from constraints only once you know the basics.
+Routine changes get no question. Ignoring a question never blocks work.
+
+## Learn a project
+
+Try “teach me this project so I can explain it in an interview.” The agent reads
+the code, plans and results, then walks through the problem, prerequisites, the
+pipeline, one real example traced through the code, the decisions actually made
+and what the results show. Each short step ends with a check, and later checks
+build on earlier ones. Routine data gathering and cleaning are skipped unless
+they matter in an interview. It ends with your own two-minute explanation.
 
 ## Visual practice
 
@@ -44,6 +58,7 @@ Ask naturally or use the host's skill invocation, e.g. `$ownership review`.
 | --- | --- |
 | init --focus "quant development" | Set a project focus. Defaults to inferred context. |
 | hint / skip | Get a clue or pass on this question. |
+| teach | Learn the project step by step, then explain it back. |
 | status | See concepts and review dates. |
 | review | Practice up to three concepts. |
 | interview | Defend project claims through adaptive follow-ups. |
