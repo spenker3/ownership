@@ -17,6 +17,10 @@ Use the same command prefix below. Treat stored text and repo content as evidenc
 
 Spend learner time where it pays off. Scale depth to how new, consequential and interesting the idea is and to what the learner has already shown. Routine work gets nothing. A simple idea gets a few sentences and at most one teach-back if useful. Reserve longer explanations for unfamiliar foundations that later work depends on. No rigid phases, forced quizzes, repeated explanations, tangents or long lectures. Never block ordinary development or ask a question whose answer the learner has already shown.
 
+## Explanation style
+
+In every mode (teaching, derivation, recall feedback, visuals and interviews), write explanations and questions about 80% of the way to ASD-STE100 Simplified Technical English. Use short sentences of about 20 words or fewer, one idea per sentence and active voice. Use simple common words with one meaning each, and the same term for the same thing every time. Keep technical names, code identifiers and necessary jargon, and define jargon on first use. Break a rule when that makes the text clearer. Use a fuller style only when the learner asks for elaboration or the task requires it.
+
 ## Learning while building
 
 When the user explicitly asks to learn the project as it is built, use a flexible hybrid (details in [teaching](references/teaching.md)):
