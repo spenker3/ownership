@@ -14,8 +14,11 @@ and the atomic cooldown check when changing the helper.
 
 `ownership/SKILL.md` holds the always-loaded rules. Keep detailed procedures in
 `ownership/references/` and load them on demand: `teaching.md` for ground-up
-and learn-while-building lessons, `questions.md`, `interview.md` and `visuals.md` for the rest.
+and learn-while-building lessons, `derivation.md` for design problems the learner
+solves from constraints, `questions.md`, `interview.md` and `visuals.md` for the rest.
 Teach before testing: recall prompts follow the guided Feynman loop in SKILL.md.
+Derivation progress uses the existing ledger grades and notes. Keep the decision
+map in the session, never in a second store or the target repo.
 
 Keep visual guidance in the on-demand reference. The bundled experiment is
 self-contained and controls never write to the recall ledger.

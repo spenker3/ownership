@@ -7,4 +7,4 @@ Read the changed code, tests or experiment first. Anchor the prompt to a specifi
 - Quant development — test numerical error, deterministic replay, tail latency, memory layout and contention. “Two orders share a timestamp. How could we verify replay preserves priority?”
 - General engineering — ask about invariants, complexity, failure recovery, scaling and alternatives. “A worker crashes after writing the output. What happens on retry?”
 
-Before building, give only the constraints. For instance, “We need fast cancellation by ID and FIFO within each price. How would you organize the book?” After building, change one constraint and ask which assumption breaks. Avoid asking for library names or syntax.
+Before building, give only the constraints, or for a full design problem follow [derivation](derivation.md). For instance, “We need fast cancellation by ID and FIFO within each price. How would you organize the book?” After building, change one constraint and ask which assumption breaks. Avoid asking for library names or syntax.

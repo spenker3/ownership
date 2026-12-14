@@ -30,6 +30,16 @@ the result. It then implements, and reviews the actual code, tests, surprises
 and results with you. Simple ideas take a few sentences. Routine work and
 things you already know are skipped. Finished work is taught retrospectively.
 
+## Derive a design
+
+Try “let me design it” before an important step, or during a walkthrough. The
+agent teaches any prerequisites you can't reason out, states the bare problem
+and asks how you would solve it. Real project constraints then arrive one at a
+time. A better idea than the project's counts as a win. If you're stuck, you get
+one scaffold and then a direct explanation. It ends at the actual code, tests and
+results. A successful derivation counts as that decision's recall, so it isn't
+quizzed again. An interview can also run as a closed-book rebuild of the project.
+
 ## Visual practice
 
 Try “show me how an order moves through this project” or “let me vary the fee
@@ -69,6 +79,7 @@ Ask naturally or use the host's skill invocation, e.g. `$ownership review`.
 | init --focus "quant development" | Set a project focus. Defaults to inferred context. |
 | hint / skip | Get a clue or pass on this question. |
 | teach | Learn the project step by step, then explain it back. |
+| derive | Design one of the project's decisions from the bare problem. |
 | status | See concepts and review dates. |
 | review | Practice up to three concepts. |
 | interview | Defend project claims through adaptive follow-ups. |

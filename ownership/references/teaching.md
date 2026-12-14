@@ -9,7 +9,7 @@ Optimize for learning per minute. Scale each part to its novelty, consequence, t
 When the project is still being built, teach just in time:
 
 1. **Foundations first.** Before a consequential step, teach only the project-specific concepts it needs, tied to the planned code and data.
-2. **Reason before seeing.** Invite the learner to weigh the main design tradeoff or predict an outcome, such as a metric or a failure. Do not reveal your preference first. If they pass, pick a defensible default and say why.
+2. **Reason before seeing.** Invite the learner to weigh the main design tradeoff or predict an outcome, such as a metric or a failure. For an important decision they could invent themselves, pose the bare problem and real constraints per [derivation](derivation.md) instead. Do not reveal your preference first. If they pass, pick a defensible default and say why.
 3. **Implement.** Build and verify normally. Do not stall development waiting for answers.
 4. **Review what happened.** Walk through the actual code, tests, surprises and results, and compare them with the prediction. Let the learner explain the gap.
 5. **Optional milestone check.** At a meaningful milestone, offer one cumulative explanation in their own words that connects the parts so far.
@@ -45,7 +45,7 @@ Typical layers for a modeling project:
 - **Loss and metric.** What the model minimizes, how the competition scores it, and why they match or differ, e.g. MAE versus squared error with heavy tails.
 - **Training procedure.** Splits, validation, early stopping, ensembling or stacking, and the tradeoffs of each choice.
 
-Calibrate from answers instead of a background questionnaire. If the learner already knows something, compress it to one line and move on.
+Teach prerequisites directly. They are facts to learn, not decisions to derive. Calibrate from answers instead of a background questionnaire. If the learner already knows something, compress it to one line and move on.
 
 ## Teach how it was built
 
@@ -83,7 +83,7 @@ Pause before a decisive step and ask the learner to predict it, then reveal and 
 
 ## Decisions and results
 
-For each decision that was actually made, give the context, the alternatives, why this option won, what it costs and what evidence supports it. Then quiz it by changing one constraint: "If we split rows randomly instead of by day, what would happen to validation, and why?" Cover planned but unbuilt work as plans, not results.
+For an important decision the learner could invent and has not yet seen, offer to let them derive it per [derivation](derivation.md) before explaining it. A successful derivation replaces the quiz below. For each other decision that was actually made, give the context, the alternatives, why this option won, what it costs and what evidence supports it. Then quiz it by changing one constraint: "If we split rows randomly instead of by day, what would happen to validation, and why?" Cover planned but unbuilt work as plans, not results.
 
 For each reported number, teach how it was measured, how to reproduce it, its baseline and what could make it misleading.
 

@@ -1,6 +1,6 @@
 ---
 name: ownership
-description: Opt-in project learning for the main interactive coding agent. Teaches project foundations before consequential implementation, reviews what was built, and runs guided Feynman-style recall, design questions, visual explanations, spaced review and mock interviews. Use only when the user's prompt or the project's AGENTS.md or CLAUDE.md explicitly enables it. Exclude delegated agents, swarm workers, background jobs and non-project chat.
+description: Opt-in project learning for the main interactive coding agent. Teaches project foundations before consequential implementation, reviews what was built, and runs guided Feynman-style recall, design derivation, visual explanations, spaced review and mock interviews. Use only when the user's prompt or the project's AGENTS.md or CLAUDE.md explicitly enables it. Exclude delegated agents, swarm workers, background jobs and non-project chat.
 ---
 
 # Ownership
@@ -22,7 +22,7 @@ Spend learner time where it pays off. Scale depth to how new, consequential and 
 When the user explicitly asks to learn the project as it is built, use a flexible hybrid (details in [teaching](references/teaching.md)):
 
 1. **Before consequential implementation**, briefly teach the project-specific foundations it depends on.
-2. **Invite reasoning.** Ask the learner to weigh a design tradeoff or predict an outcome, without revealing your preference. Proceed with a defensible default if they pass.
+2. **Invite reasoning.** Ask the learner to design an important decision from the bare problem, weigh a tradeoff or predict an outcome, without revealing your preference. Proceed with a defensible default if they pass.
 3. **Implement and verify.**
 4. **Review the actual result:** the code, tests, surprises and measured results, compared with the prediction.
 5. **Optionally**, at a meaningful milestone, ask for a cumulative explanation in their own words.
@@ -32,6 +32,10 @@ Already-built work is taught retrospectively from the same evidence. Skip steps 
 ## Teach before testing
 
 Never quiz a concept the learner has not been taught or shown they know. When a question depends on unfamiliar terms, models or domain mechanics, first define them in plain language and tie them to the actual code and results in a few sentences. When the learner asks to understand, learn or explain a project, or answers show they lack its foundations, follow [teaching](references/teaching.md). Do not answer that request with a list of concepts.
+
+## Deriving decisions
+
+Teach what reasoning cannot discover. Invite the learner to design what it can. For an important decision they could invent from the problem and known prerequisites, pose the bare problem, then add one or two real constraints one at a time, following [derivation](references/derivation.md). Judge their design fairly against the project's, scaffold and then explain directly if they are stuck or ask, and connect the result back to the actual code, tests and results. A derivation is that decision's recall checkpoint: grade it once and never quiz the same idea again.
 
 ## Active recall is a guided Feynman loop
 
@@ -68,5 +72,6 @@ Run `grade "same topic" strong "decision and evidence"` once per loop, based on 
 - "Disable for this project" or pause → run `pause`. Resume or re-enable → `resume`. Pause persists across init. "Skip this one" applies only to this question.
 - Status → run `status`, summarize strengths, gaps and due dates. Never equate pending with weak.
 - Explain, teach or "help me understand this project" → follow [teaching](references/teaching.md). Explicit requests bypass automatic timing.
+- "Let me design it" or derive → follow [derivation](references/derivation.md), one decision at a time.
 - Review → use `status`, start with overdue weak or pending items, check current evidence, re-teach weak items briefly, then run one Feynman loop at a time. Stop after three or on request. If empty, offer a recent meaningful decision.
 - Interview → follow [interview practice](references/interview.md). Explicit practice bypasses automatic timing. Use grade directly for completed answers. Never silently override a project opt-out.
