@@ -1,13 +1,14 @@
-"""Local, project-scoped recall ledger. Run from the project directory."""
+"""Local, project- or subject-scoped recall ledger. Only project mode uses the working directory."""
 import argparse
 import hashlib
 import json
 import sqlite3
 import subprocess
 import time
+import unicodedata
 from pathlib import Path
 
-ABILITIES = ("general", "explain", "derive", "implement", "transfer", "defend")
+ABILITIES = ("general", "explain", "derive", "implement", "apply", "transfer", "defend")
 DAY = 86400
 INTERVALS = (1, 3, 7, 21)
 
@@ -24,6 +25,13 @@ def schedule(value):
     if not days or min(days) < 1 or max(days) > 36500:
         raise argparse.ArgumentTypeError("Use on, off or comma-separated days (1 to 36500)")
     return days
+
+
+def subject_key(value):
+    name = " ".join(unicodedata.normalize("NFC", value).casefold().split())
+    if not name:
+        raise argparse.ArgumentTypeError("Provide a subject name")
+    return "subject-" + hashlib.sha256(name.encode()).hexdigest()
 
 
 def project_key():
@@ -131,6 +139,7 @@ def run(db, args, now):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--role", required=True, choices=["main", "worker"])
+    parser.add_argument("--subject", type=subject_key, help="Keep progress independent of the project")
     commands = parser.add_subparsers(dest="action", required=True)
     commands.add_parser("schedule").add_argument("intervals", type=schedule)
     commands.add_parser("init").add_argument("--focus")
@@ -148,7 +157,8 @@ def main():
         return
     directory = Path.home() / ".local" / "state" / "ownership"
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
-    with sqlite3.connect(directory / (project_key() + ".sqlite3")) as db:
+    key = args.subject or project_key()
+    with sqlite3.connect(directory / (key + ".sqlite3")) as db:
         print(json.dumps(run(db, args, int(time.time()))))
 
 

@@ -1,6 +1,6 @@
 # Ownership
 
-This repository packages an agent skill for project recall and interview practice.
+This repository packages an agent skill for subject tutoring, project learning and interview practice.
 Keep the learning loop opt-in (an explicit prompt request or a project opt-in) and
 confined to the main interactive agent. Optimize for learning efficiency: scale
 teaching to novelty and demonstrated knowledge, never block development.
@@ -23,7 +23,8 @@ records untyped. Test migrations and time boundaries with synthetic state. Keep 
 map in the session, never in a second store or the target repo.
 
 Keep the teaching loop usable by speech or text without host-specific tools.
-Check both entry paths after teaching changes. “Use Ownership” alone should
+Use `subject.md` for standalone tutoring. Keep subject keys independent of Git
+and working directories. Check all entry paths after teaching changes. “Use Ownership” alone should
 start a guided lesson. With a build request, it should keep development moving.
 Keep visual selection in SKILL.md and rendering details in the on-demand reference.
 Explanatory diagrams never consume a question slot. The bundled experiment is

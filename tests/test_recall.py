@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-from ownership.scripts.recall import DAY, run, schedule
+from ownership.scripts.recall import DAY, run, schedule, subject_key
 
 SCRIPT = Path(__file__).resolve().parents[1] / "ownership/scripts/recall.py"
 
@@ -191,3 +191,37 @@ class Recall(unittest.TestCase):
                 result = run(db, argparse.Namespace(action="grade", topic="retry",
                              ability="derive", result="strong", evidence="fixture"), day * DAY)
             self.assertEqual(result["review_days"], expected)
+
+    def test_subject_follows_learner_without_git(self):
+        env = dict(os.environ, HOME=str(self.home), PATH="")
+        def lesson(cwd, name, *args):
+            return json.loads(subprocess.check_output(
+                [sys.executable, SCRIPT, "--role", "main", "--subject", name, *args],
+                cwd=cwd, env=env))
+        lesson(self.root, "  Théorie   musicale ", "grade", "rythme", "strong",
+               "example", "--ability", "apply")
+        state = lesson(self.home, "THE\u0301ORIE MUSICALE", "status")
+        row, = state["topics"]
+        self.assertEqual((row["topic"], row["ability"]), ("rythme", "apply"))
+        self.assertFalse(state["intervals"])
+        self.assertEqual(lesson(self.root, "statistics", "status")["topics"], [])
+        self.assertEqual(self.cli("status")["topics"], [])
+        self.assertFalse(list(self.root.iterdir()))
+
+    def test_subject_settings_do_not_leak(self):
+        subject = ("--subject", "数学")
+        self.cli(*subject, "schedule", "2,5")
+        self.cli(*subject, "pause")
+        self.assertTrue(self.cli(*subject, "init", cwd=self.home)["paused"])
+        for other in [(), ("--subject", "history")]:
+            state = self.cli(*other, "init")
+            self.assertFalse(state["paused"])
+            self.assertFalse(state["intervals"])
+        self.assertEqual(self.cli(*subject, "resume")["intervals"], [2, 5])
+
+    def test_subject_key_and_worker(self):
+        with self.assertRaises(argparse.ArgumentTypeError):
+            subject_key("  ")
+        self.assertRegex(subject_key("../history"), r"^subject-[a-f0-9]{64}$")
+        self.assertIsNone(self.cli("--subject", "history", "init", role="worker"))
+        self.assertFalse((self.home / ".local").exists())

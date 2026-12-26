@@ -1,6 +1,25 @@
 # Ownership
 
-A skill for learning to understand and defend the systems you build with AI.
+Ownership teaches standalone subjects and helps you understand projects you build with AI.
+
+## Learn any subject
+
+Try **“Use Ownership to teach me probability from scratch.”** You can start
+without a repository, textbook or background knowledge. The tutor chooses
+a first example and adapts to your answers. If you already have experience,
+it can use a few short problems to find the best starting point.
+
+- “Use Ownership to practice conversational Spanish for a train trip.”
+- “Use Ownership to quiz me on the causes of the French Revolution.”
+- “Use Ownership to help me master linear algebra for machine learning.”
+
+A course can end with a mixed assessment and a new problem that combines
+skills. You can also stop after one lesson. Review scheduling stays off unless
+you ask for it. Use the same subject name to resume from another folder on
+the same machine. Different names and translations can start separate records.
+
+## Learn while building
+
 In a project, say **“Use Ownership.”** The agent starts from the project goal
 and your previous work. It teaches one step, listens to your answer and picks
 what comes next. You can reply in your own words throughout.
@@ -64,6 +83,7 @@ help, and have no evidence yet that you can implement it.
 | --- | --- |
 | Explain | Describe why a decision works |
 | Derive | Design it from constraints |
+| Apply | Perform a task using what you learned |
 | Implement | Write logic that passes relevant checks |
 | Transfer | Apply the idea in an unfamiliar situation |
 | Defend | Support a claim against a challenge |
@@ -104,8 +124,8 @@ where supported. Only work you share with the agent counts toward progress.
 
 ## Install locally
 
-Use a host that can read the skill instructions. Local progress and scheduled
-reviews require Python 3.9+ and Git. Without the helper, guided lessons can
+Use a host that can read the skill instructions. Local progress needs Python 3.9+.
+Only project tracking needs Git. Without the helper, guided lessons can
 use the current conversation. Voice support depends on the host.
 
 From this checkout,
@@ -151,8 +171,10 @@ controls interruptions. It never schedules practice.
 
 ## Privacy and scope
 
-The helper uses SQLite under `~/.local/state/ownership/`, keyed by a hash of the
-Git common directory's parent for standard repos, or the current project directory
+The helper uses SQLite under `~/.local/state/ownership/`. Standalone lessons
+use a hash of the subject name, ignoring case and extra whitespace. Each
+subject has separate progress, pause settings and optional reviews.
+Project progress uses a hash of the Git common directory's parent for standard repos, or the current project directory
 outside Git. Linked worktrees share progress. Moving or recloning a project can
 start fresh, including opt-outs. Reusing a path can reuse old state.
 
