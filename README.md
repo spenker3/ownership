@@ -51,8 +51,7 @@ Try “teach me as we build this.” The agent builds in small slices and
 its first reply maps the moving parts. Before one important decision per milestone
 it stops and asks how you would handle it. Answer, or say “skip” and it uses a
 sensible default. It then reviews the actual code, tests and results with you.
-Simple ideas take a few sentences. Routine work and
-things you already know are skipped. Finished work is taught retrospectively.
+Things you already know are skipped.
 
 ## Derive a design
 
@@ -60,9 +59,7 @@ Try “let me design it” before an important step, or during a walkthrough. Th
 agent teaches any prerequisites you can't reason out, states the bare problem
 and asks how you would solve it. Real project constraints then arrive one at a
 time. A better idea than the project's counts as a win. If you're stuck, you get
-one scaffold and then a direct explanation. It ends at the actual code, tests and
-results. A successful derivation counts as that decision's recall, so it isn't
-quizzed again in the same lesson. An interview can also run as a closed-book rebuild of the project.
+one hint and then a direct explanation. An interview can also run as a closed-book rebuild of the project.
 
 ## Practice what you want to own
 
