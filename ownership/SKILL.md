@@ -40,8 +40,8 @@ Give one mental task per turn. Ask one short open question and wait.
 Save justification for a follow-up. For a teach-back, have the learner
 explain to a beginner why something works or fails. Judge the reasoning.
 
-- Sound answer → advance. When useful, increase difficulty by changing
-  a constraint or removing a cue.
+- Independent success → keep the skill and add one reasoning step.
+  Check that the old shortcut alone cannot solve the next case.
 - Partial → name what holds up and probe the single most important gap.
 - Stuck → illustrate just that gap differently, then ask for a fresh explanation
   in their words. Give a hint or the answer on request. Accept sound alternatives.
