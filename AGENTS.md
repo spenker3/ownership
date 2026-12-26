@@ -12,20 +12,16 @@ The tests use temporary homes. Running the helper directly uses real local state
 The role flag is supplied by the calling agent. Preserve the early worker exit
 and the atomic cooldown check when changing the helper.
 
-`ownership/SKILL.md` holds the always-loaded rules. Keep detailed procedures in
-`ownership/references/` and load them on demand: `teaching.md` for ground-up
-and learn-while-building lessons, `derivation.md` for design problems the learner
-solves from constraints, `questions.md`, `interview.md` and `visuals.md` for the rest.
-Teach before testing: recall prompts follow the guided Feynman loop in SKILL.md.
-Use `practice.md` for evidence, hands-on work and cumulative assessment.
-Keep review tied to current work. Only schedule by topic and ability after explicit opt-in. Keep legacy general
-records untyped. Test migrations and time boundaries with synthetic state. Keep the decision
-map in the session, never in a second store or the target repo.
+Keep the shared teaching loop and helper contract in `ownership/SKILL.md`.
+Put only activity-specific decisions in `ownership/references/`. Keep guides
+independent so a walkthrough need not load every exercise. Check the context
+cost of both the entry file and a typical lesson when expanding guidance.
 
-Keep the teaching loop usable by speech or text without host-specific tools.
-Use `subject.md` for standalone tutoring. Keep subject keys independent of Git
-and working directories. Check all entry paths after teaching changes. “Use Ownership” alone should
-start a guided lesson. With a build request, it should keep development moving.
-Keep visual selection in SKILL.md and rendering details in the on-demand reference.
-Explanatory diagrams never consume a question slot. The bundled experiment is
-self-contained and controls never write to the recall ledger.
+Test subject, walkthrough and build paths. “Use Ownership” should start a
+lesson without a menu. Keep speech and text usable across hosts. Draw when
+helpful. The bundled experiment is self-contained and never writes progress.
+
+Separate subject keys from Git and working directories. Keep decision maps
+in session, outside the ledger. Preserve legacy general records. Review follows
+the work unless scheduling is requested. Test migrations and time boundaries
+with synthetic state.

@@ -1,13 +1,5 @@
 # Drawing to teach
 
-Identify what the learner should see. Draw when position, sequence, shape or
-change makes a relationship easier to grasp. A short sentence often works
-better for a definition, a single result or a straightforward decision.
-Respect requests for a drawing or for text only. When speaking, describe the key relationship without requiring the learner to see or touch a control. No quotas. Reuse an existing
-figure when it already shows the point.
-
-## Choose the simplest useful representation
-
 | What needs to be visible | Useful form |
 | --- | --- |
 | Event order, overlap, leakage or a race | Aligned timeline with the decision point marked |
@@ -16,20 +8,6 @@ figure when it already shows the point.
 | Exact values or a few alternatives | Small table with units and a shared baseline |
 | A trend, distribution or geometric argument | Labeled plot or sketch with meaningful scales |
 | How one input changes an outcome | Two worked cases, or an interactive control if exploration adds insight |
-
-For example, a synthetic prediction uses only data available at the cutoff.
-A timeline makes the overlap visible.
-
-```text
-seconds       0        10       20       30
-              |--------|--------|--------|
-observation   [========]
-forecast               [=================]
-                       ^ decision
-```
-
-The observation ends at 10 seconds. The forecast covers the next 20 seconds.
-For a simple question about the length of that forecast, just say “20 seconds.”
 
 ## Fit the visual to the lesson
 
