@@ -4,17 +4,9 @@ Use this when the learner asks to understand, learn or explain a project, often 
 
 Optimize for learning per minute. Scale each part to its novelty, consequence, the learner's demonstrated knowledge and interest: skip what is routine or already known, cover simple ideas in a few sentences with at most one teach-back, and go deeper only on foundations later work depends on. Treat the sequences below as a menu, not required phases. Avoid repetition, tangents and long lessons.
 
-## Learning while building
-
-When the project is still being built, teach just in time:
-
-1. **Foundations first.** Before a consequential step, teach only the project-specific concepts it needs, tied to the planned code and data.
-2. **Reason before seeing.** Invite the learner to weigh the main design tradeoff or predict an outcome, such as a metric or a failure. For an important decision they could invent themselves, pose the bare problem and real constraints per [derivation](derivation.md) instead. Do not reveal your preference first. If they pass, pick a defensible default and say why.
-3. **Implement.** Build and verify normally. Do not stall development waiting for answers.
-4. **Review what happened.** Walk through the actual code, tests, surprises and results, and compare them with the prediction. Let the learner explain the gap.
-5. **Optional milestone check.** At a meaningful milestone, offer one cumulative explanation in their own words that connects the parts so far.
-
-Routine steps skip all of this. Work already built is taught retrospectively with the sections below.
+Use [project practice](practice.md) to map prerequisites, teach while building,
+run experiments and offer independent implementation. Use the walkthrough
+below for existing work. Skip steps the learner already demonstrated.
 
 ## Prepare from evidence
 
@@ -91,4 +83,4 @@ For each reported number, teach how it was measured, how to reproduce it, its ba
 
 Optionally end with a cumulative Feynman check: ask the learner to explain the whole project in two minutes to someone outside the field, then name what held up and probe the most important gap or unsupported claim. Scaffold it if needed and have them re-explain that part in their own words. Only then offer a revised version that stays true to the evidence. If a résumé bullet exists, compare it to the evidence.
 
-Grade each concept that was actually tested with `grade`, once per concept per session, based on the teach-back before any scaffold, using the stable labels from the lesson. Untaught parts are not graded. If the learner stops early, say which part comes next. When they return, use `status` to recall what was tested, briefly review weak items and resume from where they choose. Offer an [interview](interview.md) once the learner can explain the basics.
+Grade only the primary ability tested with `grade` and `--ability`, once per checkpoint, based on the teach-back before any scaffold, using the stable labels from the lesson. Untaught parts are not graded. If the learner stops early, say which part comes next. When they return, use `status` to recall what was tested, briefly review weak items and resume from where they choose. Offer an [interview](interview.md) once the learner can explain the basics.

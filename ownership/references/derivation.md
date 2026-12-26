@@ -33,7 +33,7 @@ A small decision can be a bare problem with no constraints. Stop when the learne
 
 A derivation is the checkpoint for that decision. Never follow it with a teach-back or quiz on the same idea. If they needed help, one restatement of the repaired part in their own words closes it. Skip it if they already showed it.
 
-Grade once with the existing ledger, `grade "<label>" <result> "<note>"`. Constraints are part of the problem, not hints.
+Grade once with the existing ledger, `grade "<label>" <result> "<note>" --ability derive`. Constraints are part of the problem, not hints.
 
 - **strong:** reached the design or a defensible better one independently. Note starts `derived:`.
 - **partial:** needed the scaffold. Note starts `assisted:` and says where they got stuck.
@@ -44,4 +44,4 @@ Add `after: <label>` for a dependency and `better: ...` for an improvement they 
 
 ## While building
 
-For an important discoverable decision before implementation, the bare problem can be the milestone's pre-implementation question. Run `ask` first, pose it without your preference, keep working and proceed with a defensible default if unanswered. Constraints follow in later turns of the same checkpoint. If the code lands first, finish as a retrospective derivation and connect back to the result. Explicit requests bypass automatic timing.
+For an important discoverable decision before implementation, the bare problem can be the milestone's pre-implementation question. Run `ask` with `--ability derive` first, pose it without your preference, keep working and proceed with a defensible default if unanswered. Constraints follow in later turns of the same checkpoint. If the code lands first, finish as a retrospective derivation and connect back to the result. Explicit requests bypass automatic timing.

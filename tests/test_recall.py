@@ -79,3 +79,64 @@ class Recall(unittest.TestCase):
             self.assertTrue(call("init")["topics"])
         call("grade", "weak")
         self.assertEqual(call("grade", "strong")["review_days"], 1)
+
+    def test_independent_abilities(self):
+        self.cli("grade", "queue", "strong", "invariant", "--ability", "explain")
+        self.cli("grade", "queue", "partial", "missed reset", "--ability", "implement")
+        self.cli("ask", "queue", "new example", "--ability", "explain")
+        rows = {r["ability"]: r for r in self.cli("status")["topics"]}
+        self.assertEqual(rows["explain"]["level"], "independent")
+        self.assertEqual(rows["explain"]["pending"], 1)
+        self.assertEqual(rows["explain"]["evidence"], "invariant")
+        self.assertEqual(rows["implement"]["level"], "assisted")
+        self.assertEqual(rows["implement"]["pending"], 0)
+        self.cli("grade", "queue", "skipped", "pass", "--ability", "explain")
+        row = next(r for r in self.cli("status")["topics"] if r["ability"] == "explain")
+        self.assertEqual((row["level"], row["pending"]), ("independent", 0))
+
+    def test_delayed_recall_and_repair(self):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        def grade(at, result):
+            with db:
+                run(db, argparse.Namespace(action="grade", topic="design", ability="derive",
+                                           evidence="fixture", result=result), at)
+            with db:
+                return run(db, argparse.Namespace(action="status"), at)["topics"][0]["level"]
+        self.assertEqual(grade(0, "strong"), "independent")
+        self.assertEqual(grade(DAY - 1, "strong"), "independent")
+        self.assertEqual(grade(DAY, "strong"), "retained")
+        self.assertEqual(grade(2 * DAY, "weak"), "revisit")
+        self.assertEqual(grade(3 * DAY, "strong"), "independent")
+
+    def test_legacy_upgrade_preserves_pause_and_schedule(self):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        db.executescript("""
+            CREATE TABLE settings(id INTEGER PRIMARY KEY, paused INTEGER, focus TEXT, last_prompt INTEGER);
+            INSERT INTO settings VALUES (1, 1, 'systems', 990);
+            CREATE TABLE topics(topic TEXT PRIMARY KEY, evidence TEXT, result TEXT, streak INTEGER, due INTEGER);
+            INSERT INTO topics VALUES ('queue', 'fifo', 'strong', 3, 1000);
+        """)
+        def call(action, now):
+            with db:
+                return run(db, argparse.Namespace(action=action, focus=None), now)
+        self.assertTrue(call("init", 999)["paused"])
+        self.assertEqual(call("resume", 999)["focus"], "systems")
+        self.assertEqual(call("init", 999)["topics"], [])
+        state = call("init", 1000)
+        self.assertFalse(state["ready"])
+        row, = state["topics"]
+        self.assertEqual((row["ability"], row["level"], row["evidence"]),
+                         ("general", "independent", "fifo"))
+
+    def test_cooldown_shared_but_schedules_separate(self):
+        self.assertTrue(self.cli("ask", "retry", "cause", "--ability", "explain")["ask"])
+        self.assertFalse(self.cli("ask", "retry", "code", "--ability", "implement")["ask"])
+        self.cli("grade", "retry", "strong", "cause", "--ability", "explain")
+        self.cli("grade", "retry", "weak", "miss", "--ability", "transfer")
+        self.cli("pause")
+        self.assertTrue(self.cli("grade", "retry", "strong", "test", "--ability", "transfer")["paused"])
+        rows = self.cli("resume")["topics"]
+        self.assertEqual({r["ability"]: r["level"] for r in rows},
+                         {"explain": "independent", "transfer": "revisit"})

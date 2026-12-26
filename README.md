@@ -38,7 +38,36 @@ and asks how you would solve it. Real project constraints then arrive one at a
 time. A better idea than the project's counts as a win. If you're stuck, you get
 one scaffold and then a direct explanation. It ends at the actual code, tests and
 results. A successful derivation counts as that decision's recall, so it isn't
-quizzed again. An interview can also run as a closed-book rebuild of the project.
+quizzed again in the same lesson. An interview can also run as a closed-book rebuild of the project.
+
+## Practice what you want to own
+
+For a research project, try “let me predict the result and interpret the numbers
+first.” The agent checks the baseline, the measurement and what could invalidate
+the conclusion. It gives you credit for sound reasoning even if the result
+surprises you.
+
+Try “let me implement the matching step.” You get the contract and an edge
+case. The agent checks your attempt against the project and helps you fix one
+gap at a time. It can keep working on unrelated parts.
+
+Progress is separate for each topic and ability. For example, you might
+explain why a retry can duplicate a payment, design a way to prevent it with
+help, and have no evidence yet that you can implement it.
+
+| Ability | What you demonstrate |
+| --- | --- |
+| Explain | Describe why a decision works |
+| Derive | Design it from constraints |
+| Implement | Write logic that passes relevant checks |
+| Transfer | Apply the idea in an unfamiliar situation |
+| Defend | Support a claim against a challenge |
+
+The agent judges your first attempt. The helper records independent work,
+assisted work or a gap to revisit. Two independent successes at least 24 hours
+apart count as retained. A later miss reopens the gap. Pending questions and
+skips give no new evidence. Older records remain under general with their
+existing review dates. Progress stays on the machine where you practice.
 
 ## Visual practice
 
@@ -80,7 +109,9 @@ Ask naturally or use the host's skill invocation, e.g. `$ownership review`.
 | hint / skip | Get a clue or pass on this question. |
 | teach | Learn the project step by step, then explain it back. |
 | derive | Design one of the project's decisions from the bare problem. |
-| status | See concepts and review dates. |
+| status / progress | See demonstrated abilities, gaps and review dates. |
+| let me implement it | Practice one piece with feedback from tests. |
+| assess me | Check the agreed skills and solve a combined problem. |
 | review | Practice up to three concepts. |
 | interview | Defend project claims through adaptive follow-ups. |
 | pause / resume | Disable or re-enable this project across sessions. |
@@ -96,7 +127,7 @@ Git common directory's parent for standard repos, or the current project directo
 outside Git. Linked worktrees share progress. Moving or recloning a project can
 start fresh, including opt-outs. Reusing a path can reuse old state.
 
-Local records include focus, labels, short evidence notes, outcomes and dates.
+Local records include focus, labels, abilities, short evidence notes, outcomes and dates.
 They are unencrypted. The helper makes no network calls. Your coding agent still
 processes the context under its normal provider settings. Keep sensitive details
 out of notes. Deleting the state directory resets all progress and opt-outs.

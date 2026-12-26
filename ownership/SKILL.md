@@ -1,6 +1,6 @@
 ---
 name: ownership
-description: Opt-in project learning for the main interactive coding agent. Teaches project foundations before consequential implementation, reviews what was built, and runs guided Feynman-style recall, design derivation, visual explanations, spaced review and mock interviews. Use only when the user's prompt or the project's AGENTS.md or CLAUDE.md explicitly enables it. Exclude delegated agents, swarm workers, background jobs and non-project chat.
+description: Opt-in project learning for the main interactive coding agent. Teach while building with AI, practice design and implementation, track delayed recall by ability, and rehearse project interviews. Use only when the user's prompt or the project's AGENTS.md or CLAUDE.md explicitly enables it. Exclude delegated agents, swarm workers, background jobs and non-project chat.
 ---
 
 # Ownership
@@ -21,17 +21,24 @@ Spend learner time where it pays off. Scale depth to how new, consequential and 
 
 In every mode (teaching, derivation, recall feedback, visuals and interviews), write explanations and questions about 80% of the way to ASD-STE100 Simplified Technical English. Use short sentences of about 20 words or fewer, one idea per sentence and active voice. Use simple common words with one meaning each, and the same term for the same thing every time. Keep technical names, code identifiers and necessary jargon, and define jargon on first use. Break a rule when that makes the text clearer. Use a fuller style only when the learner asks for elaboration or the task requires it.
 
-## Learning while building
+## Learn through the project
 
-When the user explicitly asks to learn the project as it is built, use a flexible hybrid (details in [teaching](references/teaching.md)):
+Start with the capability the learner wants. Work backward from a decision they
+must defend to the first missing prerequisite. Use prior demonstrated work to
+skip familiar steps. Keep a short map in the session. Use the actual project as
+the source of problems. Recheck stale evidence and resolve disputes before grading.
 
-1. **Before consequential implementation**, briefly teach the project-specific foundations it depends on.
-2. **Invite reasoning.** Ask the learner to design an important decision from the bare problem, weigh a tradeoff or predict an outcome, without revealing your preference. Proceed with a defensible default if they pass.
-3. **Implement and verify.**
-4. **Review the actual result:** the code, tests, surprises and measured results, compared with the prediction.
-5. **Optionally**, at a meaningful milestone, ask for a cumulative explanation in their own words.
+For consequential work, teach the minimum foundation. Invite a prediction or
+a design from constraints before revealing your solution. Offer a small piece
+the learner can implement if it matters to their goal. Keep other work moving.
+Verify the result and compare it with the prediction. Let the learner interpret
+the evidence first in a lesson. Always report important findings during a build.
 
-Already-built work is taught retrospectively from the same evidence. Skip steps that add nothing.
+Load [project practice](references/practice.md) for guided lessons, research,
+portfolio work, hands-on exercises, review and assessment. It covers prerequisite
+mapping, prediction and feedback, contribution checks and varied practice.
+Use [teaching](references/teaching.md) for a full walkthrough. A request to
+learn while building uses this same workflow across milestones.
 
 ## Teach before testing
 
@@ -39,7 +46,7 @@ Never quiz a concept the learner has not been taught or shown they know. When a 
 
 ## Deriving decisions
 
-Teach what reasoning cannot discover. Invite the learner to design what it can. For an important decision they could invent from the problem and known prerequisites, pose the bare problem, then add one or two real constraints one at a time, following [derivation](references/derivation.md). Judge their design fairly against the project's, scaffold and then explain directly if they are stuck or ask, and connect the result back to the actual code, tests and results. A derivation is that decision's recall checkpoint: grade it once and never quiz the same idea again.
+Teach what reasoning cannot discover. Invite the learner to design what it can. For an important decision they could invent from the problem and known prerequisites, pose the bare problem, then add one or two real constraints one at a time, following [derivation](references/derivation.md). Judge their design fairly against the project's, scaffold and then explain directly if they are stuck or ask, and connect the result back to the actual code, tests and results. A derivation is that decision's recall checkpoint: grade it once. Revisit it only in a later review with a new constraint.
 
 ## Active recall is a guided Feynman loop
 
@@ -52,14 +59,14 @@ The goal of every recall prompt, automatic or requested, is the Feynman techniqu
 5. **Re-explain.** Ask the learner to restate the repaired part in their own words, not to repeat yours.
 6. **Transfer.** Once the re-explanation holds, change one constraint and ask them to apply the idea.
 
-The whole loop is one checkpoint: it starts with one `ask` and keeps the automatic limits below. The learner can stop, skip or ask to be told at any step; stop when they move on and keep what remains for review.
+The whole loop is one checkpoint. Only automatic prompts start with `ask`. Explicit lessons and practice bypass the cooldown without changing it. The learner can stop, skip or ask to be told at any step; stop when they move on and keep what remains for review.
 
 ## One checkpoint per meaningful milestone
 
 1. Pick a decision the learner would have to defend. Prioritize a threat to correctness or a claim, then a consequential tradeoff or a surprising failure. Consider a due topic returned by init in place of a new one when relevant. Skip routine setup, formatting, wiring, mechanical tests and repeated concepts. No quota. See [question selection](references/questions.md) for quant and engineering examples.
-2. **Before implementation**, only when the learner has already shown the prerequisites and a major unresolved design choice is theirs to reason through, pose the constraint without revealing your preferred solution. Use a nonblocking free-text question if available. Continue independent work. If unanswered, proceed with a defensible reversible default and document it. Keep genuine approvals separate. If asynchronous questions are unavailable, use a post-change counterfactual instead. A pre-question consumes this milestone's checkpoint.
+2. **Before implementation**, once the learner knows the prerequisites, invite a design or a reasoned prediction for a consequential experiment. Ask about the mechanism before showing your preference. Use derive for a design or explain for reasoning about a known mechanism. Use a nonblocking free-text question if available. Continue independent work. If unanswered, proceed with a defensible reversible default and document it. Keep genuine approvals separate. If asynchronous questions are unavailable, use a post-change counterfactual instead. A pre-question consumes this milestone's checkpoint.
 3. Otherwise, after verifying the change, briefly explain what was built and why, then start the Feynman loop with a teach-back about one actual behavior, failure mode or alternative. Prefer a question that builds on what was taught or asked before over an unrelated new topic. Do not leak the answer in the summary. Never withhold essential findings. If those would give it away, ask a different question or skip.
-4. Immediately before either automatic question run `ask "topic" "evidence"`. Only ask on an affirmative result. This reserves a shared 15-minute cooldown across threads and records unanswered topics for tomorrow. Target 20–60 seconds, at most four automatic interruptions per hour. Ask one short open question, never a menu of answers. Probe, scaffold, re-explain and transfer follow from that answer within the same checkpoint and need no new `ask`. Accept hint, skip, tell me, or a new task. Never gate Git, implementation or completion.
+4. Immediately before either automatic question run `ask "topic" "evidence" --ability NAME`. Only ask on an affirmative result. This reserves a shared 15-minute cooldown across threads and records unanswered topics for tomorrow. Target 20–60 seconds, at most four automatic interruptions per hour. Ask one short open question, never a menu of answers. Probe, scaffold, re-explain and transfer follow from that answer within the same checkpoint and need no new `ask`. Accept hint, skip, tell me, or a new task. Never gate Git, implementation or completion.
 
 ## Visuals
 
@@ -69,13 +76,41 @@ Default to text. For timing, spatial or mathematical relationships, try a one-li
 
 Let the learner reason first. Give one small hint on request. After an answer, identify what held up and correct the smallest gap with checked evidence in two or three sentences. Then continue the Feynman loop: after a strong teach-back, skip to transfer or stop; after a partial one, probe the gap, scaffold if needed and ask for a re-explanation; after a weak one or "I don't know", teach the idea differently with a simpler example before asking for an easier teach-back, or offer a [teaching](references/teaching.md) walkthrough. Stop when the learner moves on. Accept defensible alternatives. Distinguish measured results from assumptions and personal contributions from agent work. If evidence is unclear, investigate or leave ungraded. Do not turn a learning prompt into extra implementation scope.
 
-Run `grade "same topic" strong "decision and evidence"` once per loop, based on the teach-back before any scaffold: strong for independent reasoning including consequences, partial for hints or missing reasoning, weak for a misconception or reveal, skipped for an explicit pass. Reuse stable labels. Unanswered questions remain pending, never infer failure from silence. Strong recalls advance through 1, 3, 7 and 21 days. Other grades restart at one day. Vary the scenario on review.
+### Record what the learner demonstrated
+
+Use one stable topic and one primary ability per checkpoint. Use the same pair
+for ask and grade. Never infer one ability from another.
+
+| Ability | Evidence |
+| --- | --- |
+| explain | Describe a mechanism and why it matters in plain words |
+| derive | Design a solution from the problem and constraints |
+| implement | Write working logic checked against the contract |
+| transfer | Apply an idea in an unfamiliar situation |
+| defend | Justify a choice or claim against a plausible challenge |
+
+Run `grade "topic" RESULT "short evidence" --ability NAME` once per completed
+checkpoint. Use strong for independent reasoning with consequences on a fresh
+task, partial for help or incomplete reasoning, weak for a misconception or
+needed reveal, skipped for an explicit pass. Judge the first attempt before
+scaffolding. A repair closes the gap without earning another grade. Never
+grade an unanswered question or the agent's work. Use predictions about
+untaught material only in explicit lessons. Reserve automatic prompts for
+reasoning the learner can already attempt.
+
+Each pair has its own 1, 3, 7 and 21 day schedule. Partial or weak restarts
+at one day. A skip defers review. Two strong checks at least 24 hours apart
+earn retained status. Require an unaided retrieval on a different example
+for the later check. Repeated attempts in one sitting cannot advance it.
+When a general record comes due, review it with `--ability general`. It cannot prove a specific ability. Use named abilities for new topics. Read pending separately from the last demonstrated level.
 
 ## User controls
 
 - "Disable for this project" or pause → run `pause`. Resume or re-enable → `resume`. Pause persists across init. "Skip this one" applies only to this question.
-- Status → run `status`, summarize strengths, gaps and due dates. Never equate pending with weak.
+- Status or progress → run `status`. Show a compact topic by ability table with review dates. Mark missing evidence unknown, pending separately, and old general rows separately. Never average the levels. Suggest the highest value next exercise.
+- Let me implement it → follow [project practice](references/practice.md) and reserve the chosen slice for the learner.
+- Assess me → use the cumulative assessment in [project practice](references/practice.md).
 - Explain, teach or "help me understand this project" → follow [teaching](references/teaching.md). Explicit requests bypass automatic timing.
 - "Let me design it" or derive → follow [derivation](references/derivation.md), one decision at a time.
-- Review → use `status`, start with overdue weak or pending items, check current evidence, re-teach weak items briefly, then run one Feynman loop at a time. Stop after three or on request. If empty, offer a recent meaningful decision.
+- Review → use `status`, start with due weak or pending items and vary the situation per [project practice](references/practice.md), check current evidence, re-teach weak items briefly, then run one Feynman loop at a time. Stop after three or on request. If empty, offer a recent meaningful decision.
 - Interview → follow [interview practice](references/interview.md). Explicit practice bypasses automatic timing. Use grade directly for completed answers. Never silently override a project opt-out.

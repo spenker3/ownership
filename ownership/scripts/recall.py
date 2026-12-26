@@ -7,6 +7,7 @@ import subprocess
 import time
 from pathlib import Path
 
+ABILITIES = ("general", "explain", "derive", "implement", "transfer", "defend")
 DAY = 86400
 INTERVALS = (1, 3, 7, 21)
 
@@ -30,8 +31,20 @@ def run(db, args, now):
         id INTEGER PRIMARY KEY, paused INTEGER DEFAULT 0, focus TEXT DEFAULT 'auto',
         last_prompt INTEGER DEFAULT 0)""")
     db.execute("INSERT OR IGNORE INTO settings(id) VALUES (1)")
+    columns = {row["name"] for row in db.execute("PRAGMA table_info(topics)")}
+    legacy = columns and "ability" not in columns
+    if legacy:
+        db.execute("ALTER TABLE topics RENAME TO legacy_topics")
     db.execute("""CREATE TABLE IF NOT EXISTS topics (
-        topic TEXT PRIMARY KEY, evidence TEXT, result TEXT, streak INTEGER, due INTEGER)""")
+        topic TEXT, ability TEXT, evidence TEXT, result TEXT, streak INTEGER,
+        due INTEGER, last_strong INTEGER, pending INTEGER DEFAULT 0,
+        PRIMARY KEY (topic, ability))""")
+    if legacy:
+        # Old grades did not say what was tested. Preserve timing without claiming mastery.
+        db.execute("""INSERT INTO topics(topic, ability, evidence, result, streak, due, pending)
+            SELECT topic, 'general', evidence, result, streak, due, result='pending'
+            FROM legacy_topics""")
+        db.execute("DROP TABLE legacy_topics")
     action = args.action
     if action in ("pause", "resume"):
         db.execute("UPDATE settings SET paused=?", (action == "pause",))
@@ -42,27 +55,47 @@ def run(db, args, now):
         db.execute("UPDATE settings SET focus=?", (args.focus,))
         settings["focus"] = args.focus
     ready = now - settings["last_prompt"] >= 900
+    if action in ("ask", "grade"):
+        key = (args.topic, getattr(args, "ability", "general"))
+        old = db.execute("SELECT * FROM topics WHERE topic=? AND ability=?", key).fetchone()
     if action == "ask":
         if not ready:
             return {"ask": False}
         db.execute("UPDATE settings SET last_prompt=?", (now,))
-        db.execute("""INSERT INTO topics VALUES (?, ?, 'pending', 0, ?)
-            ON CONFLICT(topic) DO UPDATE SET evidence=excluded.evidence,
-            result='pending', due=excluded.due""", (args.topic, args.evidence, now + DAY))
+        db.execute("""INSERT INTO topics(topic, ability, evidence, result, streak, due, pending)
+            VALUES (?, ?, ?, 'pending', 0, ?, 1)
+            ON CONFLICT(topic, ability) DO UPDATE SET pending=1, due=excluded.due""",
+                   (*key, args.evidence, now + DAY))
         return {"ask": True}
     if action == "grade":
-        old = db.execute("SELECT streak FROM topics WHERE topic=?", (args.topic,)).fetchone()
-        streak = (old[0] if old else 0) + 1 if args.result == "strong" else 0
+        if args.result == "skipped" and old and old["result"] != "pending":
+            db.execute("UPDATE topics SET pending=0, due=? WHERE topic=? AND ability=?",
+                       (now + DAY, *key))
+            return {"result": "skipped", "review_days": 1}
+        streak, last = 0, None
+        if args.result == "strong":
+            last = old["last_strong"] if old else None
+            streak = old["streak"] if old else 0
+            if last is None or now - last >= DAY:
+                streak += 1
+                last = now
         days = INTERVALS[min(streak, len(INTERVALS)) - 1] if streak else 1
-        db.execute("""INSERT OR REPLACE INTO topics VALUES (?, ?, ?, ?, ?)""",
-                   (args.topic, args.evidence, args.result, streak, now + days * DAY))
+        due = last + days * DAY if streak else now + DAY
+        db.execute("""INSERT OR REPLACE INTO topics
+            (topic, ability, evidence, result, streak, due, last_strong)
+            VALUES (?, ?, ?, ?, ?, ?, ?)""",
+                   (*key, args.evidence, args.result, streak, due, last))
         return {"result": args.result, "review_days": days}
-    query = "SELECT topic, evidence, result, date(due,'unixepoch') AS review_utc FROM topics"
+    query = """SELECT topic, ability, evidence, result, pending,
+        CASE WHEN result='strong' AND streak>=2 AND ability!='general' THEN 'retained'
+             WHEN result='strong' THEN 'independent'
+             WHEN result='partial' THEN 'assisted'
+             WHEN result='weak' THEN 'revisit' ELSE 'unknown' END AS level,
+        date(due,'unixepoch') AS review_utc FROM topics"""
     if action == "init":
-        query += " WHERE due <= ? ORDER BY due LIMIT 1"
-        rows = db.execute(query, (now,))
+        rows = db.execute(query + " WHERE due <= ? ORDER BY due, topic, ability LIMIT 1", (now,))
     else:
-        rows = db.execute(query + " ORDER BY due")
+        rows = db.execute(query + " ORDER BY due, topic, ability")
     return {"paused": False, "focus": settings["focus"], "ready": ready,
             "topics": [dict(row) for row in rows]}
 
@@ -77,6 +110,7 @@ def main():
     for action in ("ask", "grade"):
         command = commands.add_parser(action)
         command.add_argument("topic")
+        command.add_argument("--ability", choices=ABILITIES, default="general")
         if action == "grade":
             command.add_argument("result", choices=["strong", "partial", "weak", "skipped"])
         command.add_argument("evidence")

@@ -17,7 +17,9 @@ and the atomic cooldown check when changing the helper.
 and learn-while-building lessons, `derivation.md` for design problems the learner
 solves from constraints, `questions.md`, `interview.md` and `visuals.md` for the rest.
 Teach before testing: recall prompts follow the guided Feynman loop in SKILL.md.
-Derivation progress uses the existing ledger grades and notes. Keep the decision
+Use `practice.md` for evidence, hands-on work and cumulative assessment.
+The ledger schedules each (topic, ability) separately. Keep legacy general
+records untyped. Test migrations and time boundaries with synthetic state. Keep the decision
 map in the session, never in a second store or the target repo.
 
 Keep visual guidance in the on-demand reference. The bundled experiment is
