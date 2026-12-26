@@ -30,14 +30,13 @@ ordinary tasks. A saved pause stays in effect until you ask to resume.
 
 > We selected the best result out of 200 backtests. What evidence would make you trust it on new data?
 
-The agent teaches before it tests. It defines unfamiliar terms, models and domain
-mechanics in plain language, ties them to the actual code and results, then asks.
-After verifying a change it explains what was built, then runs a guided Feynman
-loop on one decision: you explain it in plain language as if to a beginner, it
-probes one gap, scaffolds it if needed, and you re-explain it in your own words
-before applying it to a changed scenario. Before a major design
-decision it asks you to reason from constraints only once you know the basics.
-Routine changes get no question. Ignoring a question never blocks work.
+After verifying a change the agent explains what was built and may ask one short
+question about its biggest risk. If you miss it, the agent explains the gap, asks
+for your own explanation, then tries a new case. Reported bugs and “I’m lost”
+come first. Routine changes get no question. Ignoring a question never blocks work.
+
+Questions the agent holds back are saved. A later session starts with your open
+gaps and unanswered questions when the work touches them.
 
 ## Learn a project
 
@@ -48,10 +47,11 @@ and what the results show. Each short step ends with a check, and later checks
 build on earlier ones. Routine data gathering and cleaning are skipped unless
 they matter in an interview. It ends with your own two-minute explanation.
 
-Try “teach me as we build this.” Before a consequential step the agent briefly
-teaches the foundations it needs and asks you to weigh a tradeoff or predict
-the result. It then implements, and reviews the actual code, tests, surprises
-and results with you. Simple ideas take a few sentences. Routine work and
+Try “teach me as we build this.” The agent builds in small slices and
+its first reply maps the moving parts. Before one important decision per milestone
+it stops and asks how you would handle it. Answer, or say “skip” and it uses a
+sensible default. It then reviews the actual code, tests and results with you.
+Simple ideas take a few sentences. Routine work and
 things you already know are skipped. Finished work is taught retrospectively.
 
 ## Derive a design
@@ -89,7 +89,8 @@ help, and have no evidence yet that you can implement it.
 | Defend | Support a claim against a challenge |
 
 The agent judges your reasoning before hints. The helper records independent
-work, assisted work or a gap to revisit. A later miss reopens the gap.
+work, assisted work or a gap to revisit. Explaining a miss correctly counts as
+assisted. Solving a new case alone closes the gap. A later miss reopens it.
 Pending questions and skips give no new evidence.
 
 ## Speak or type
@@ -166,7 +167,8 @@ Use these to steer the lesson whenever you want to change direction.
 | pause / resume | Disable or re-enable this project across sessions. |
 
 The agent chooses when a question is worthwhile. The local helper reserves
-automatic questions at least 15 minutes apart per project. This limit only
+automatic questions at least 15 minutes apart per project. Follow-ups, bugs you
+report and lessons you ask for are not limited. This limit only
 controls interruptions. It never schedules practice.
 
 ## Privacy and scope

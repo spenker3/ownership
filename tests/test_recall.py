@@ -57,9 +57,11 @@ class Recall(unittest.TestCase):
     def test_prompt_and_feedback(self):
         self.assertTrue(self.cli("ask", "risk", "fixture")["ask"])
         self.assertFalse(self.cli("ask", "other", "fixture")["ask"])
-        self.assertEqual(self.cli("status")["topics"][0]["result"], "pending")
+        def results():
+            return {r["topic"]: r["result"] for r in self.cli("status")["topics"]}
+        self.assertEqual(results(), {"risk": "pending", "other": "queued"})
         self.cli("grade", "risk", "partial", "fixture")
-        self.assertEqual(self.cli("status")["topics"][0]["result"], "partial")
+        self.assertEqual(results(), {"risk": "partial", "other": "queued"})
 
     def test_schedule(self):
         db = sqlite3.connect(":memory:")
@@ -145,7 +147,7 @@ class Recall(unittest.TestCase):
         self.assertTrue(self.cli("grade", "retry", "strong", "test", "--ability", "transfer")["paused"])
         rows = self.cli("resume")["topics"]
         self.assertEqual({r["ability"]: r["level"] for r in rows},
-                         {"explain": "independent", "transfer": "revisit"})
+                         {"explain": "independent", "implement": "unknown", "transfer": "revisit"})
 
     def test_default_has_no_time_based_review(self):
         db = sqlite3.connect(":memory:")
@@ -218,6 +220,45 @@ class Recall(unittest.TestCase):
             self.assertFalse(state["paused"])
             self.assertFalse(state["intervals"])
         self.assertEqual(self.cli(*subject, "resume")["intervals"], [2, 5])
+
+    def test_denied_question_is_queued_then_asked(self):
+        self.cli("ask", "risk", "fixture", "--ability", "explain")
+        self.assertFalse(self.cli("ask", "retry", "old", "--ability", "derive")["ask"])
+        first, second = self.cli("init")["open"]
+        self.assertEqual((first["topic"], first["result"], first["pending"]), ("retry", "queued", 0))
+        self.assertEqual(second["result"], "pending")
+        database, = (self.home / ".local/state/ownership").iterdir()
+        with sqlite3.connect(database) as db:
+            db.execute("UPDATE settings SET last_prompt=0")
+        db.close()
+        self.assertTrue(self.cli("ask", "retry", "new", "--ability", "derive")["ask"])
+        row = self.cli("init")["open"][0]
+        self.assertEqual((row["result"], row["pending"], row["evidence"]), ("pending", 1, "new"))
+
+    def test_queue_keeps_grades_and_cooldown(self):
+        self.cli("grade", "retry", "strong", "solved", "--ability", "derive")
+        self.assertTrue(self.cli("queue", "retry", "new", "--ability", "derive")["queued"])
+        self.cli("queue", "lock", "race", "--ability", "explain")
+        rows = {r["topic"]: r for r in self.cli("status")["topics"]}
+        self.assertEqual((rows["retry"]["result"], rows["retry"]["evidence"]), ("strong", "solved"))
+        self.assertTrue(self.cli("init")["ready"])
+        self.cli("schedule", "on")
+        rows = {r["topic"]: r for r in self.cli("status")["topics"]}
+        self.assertIsNone(rows["lock"]["review_utc"])
+        self.cli("grade", "lock", "skipped", "pass", "--ability", "explain")
+        self.assertEqual(self.cli("init")["open"], [])
+        self.cli("pause")
+        self.assertEqual(self.cli("queue", "other", "x"), {"paused": True})
+
+    def test_init_orders_and_limits_open_topics(self):
+        self.cli("grade", "done", "strong", "x", "--ability", "explain")
+        self.cli("grade", "gap", "weak", "x", "--ability", "explain")
+        self.cli("queue", "one", "x", "--ability", "explain")
+        self.cli("queue", "two", "x", "--ability", "explain")
+        self.cli("grade", "helped", "partial", "x", "--ability", "explain")
+        self.assertEqual([r["topic"] for r in self.cli("init")["open"]], ["gap", "two", "one"])
+        self.cli("grade", "gap", "strong", "fresh case after miss", "--ability", "explain")
+        self.assertEqual([r["topic"] for r in self.cli("init")["open"]], ["two", "one", "helped"])
 
     def test_subject_key_and_worker(self):
         with self.assertRaises(argparse.ArgumentTypeError):

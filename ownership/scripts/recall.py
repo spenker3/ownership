@@ -88,22 +88,27 @@ def run(db, args, now):
     if changed:
         db.execute("UPDATE settings SET intervals=?", (json.dumps(intervals),))
         db.execute("""UPDATE topics SET streak=0, last_strong=NULL,
-                      due=CASE WHEN result != 'skipped' THEN ? END""", (first,))
+                      due=CASE WHEN result NOT IN ('skipped', 'queued') THEN ? END""", (first,))
     ready = now - settings["last_prompt"] >= 900
-    if action in ("ask", "grade"):
+    if action in ("ask", "queue", "grade"):
         key = (args.topic, getattr(args, "ability", "general"))
         old = db.execute("SELECT * FROM topics WHERE topic=? AND ability=?", key).fetchone()
+    if action == "queue" or action == "ask" and not ready:
+        # Keep the concept for later. An existing result already keeps it visible.
+        db.execute("""INSERT OR IGNORE INTO topics(topic, ability, evidence, result, streak)
+            VALUES (?, ?, ?, 'queued', 0)""", (*key, args.evidence))
+        return {"ask": False} if action == "ask" else {"queued": True}
     if action == "ask":
-        if not ready:
-            return {"ask": False}
         db.execute("UPDATE settings SET last_prompt=?", (now,))
         db.execute("""INSERT INTO topics(topic, ability, evidence, result, streak, due, pending)
             VALUES (?, ?, ?, 'pending', 0, ?, 1)
-            ON CONFLICT(topic, ability) DO UPDATE SET pending=1, due=excluded.due""",
+            ON CONFLICT(topic, ability) DO UPDATE SET pending=1, due=excluded.due,
+            evidence=CASE WHEN result='queued' THEN excluded.evidence ELSE evidence END,
+            result=CASE WHEN result='queued' THEN 'pending' ELSE result END""",
                    (*key, args.evidence, first))
         return {"ask": True}
     if action == "grade":
-        if args.result == "skipped" and old and old["result"] != "pending":
+        if args.result == "skipped" and old and old["result"] not in ("pending", "queued"):
             db.execute("UPDATE topics SET pending=0, due=? WHERE topic=? AND ability=?",
                        (first, *key))
             return {"result": "skipped", "review_days": intervals[0] if intervals else None}
@@ -131,9 +136,15 @@ def run(db, args, now):
         rows = db.execute(query + " WHERE due <= ? ORDER BY due, topic, ability LIMIT 1", (now,))
     else:
         rows = db.execute(query + " ORDER BY due, topic, ability")
-    return {"paused": False, "focus": settings["focus"], "ready": ready,
-            "intervals": intervals,
-            "topics": [dict(row) for row in rows]}
+    state = {"paused": False, "focus": settings["focus"], "ready": ready,
+             "intervals": intervals, "topics": [dict(row) for row in rows]}
+    if action == "init":
+        # Gaps first, then unanswered or queued topics, then assisted work. Newest first.
+        state["open"] = [dict(row) for row in db.execute(query + """
+            WHERE pending=1 OR result IN ('weak', 'pending', 'queued', 'partial')
+            ORDER BY CASE WHEN result='weak' THEN 0 WHEN result='partial' AND pending=0 THEN 2
+            ELSE 1 END, rowid DESC LIMIT 3""")]
+    return state
 
 
 def main():
@@ -145,7 +156,7 @@ def main():
     commands.add_parser("init").add_argument("--focus")
     for action in ("pause", "resume", "status"):
         commands.add_parser(action)
-    for action in ("ask", "grade"):
+    for action in ("ask", "queue", "grade"):
         command = commands.add_parser(action)
         command.add_argument("topic")
         command.add_argument("--ability", choices=ABILITIES, default="general")

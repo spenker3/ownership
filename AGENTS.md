@@ -3,7 +3,8 @@
 This repository packages an agent skill for subject tutoring, project learning and interview practice.
 Keep the learning loop opt-in (an explicit prompt request or a project opt-in) and
 confined to the main interactive agent. Optimize for learning efficiency: scale
-teaching to novelty and demonstrated knowledge, never block development.
+teaching to novelty and demonstrated knowledge. Never block development, except
+for one design question per milestone when the user asks to learn while building.
 Use Markdown for teaching judgment and Python's standard library for local state.
 Keep project data outside checkouts. Use synthetic examples in public files.
 
