@@ -1,6 +1,6 @@
 # Ownership
 
-A coding agent skill for learning to understand and defend the systems you build with AI.
+A skill for learning to understand and defend the systems you build with AI.
 In a project, say **“Use Ownership.”** The agent starts from the project goal
 and your previous work. It teaches one step, listens to your answer and picks
 what comes next. You can reply in your own words throughout.
@@ -68,11 +68,29 @@ help, and have no evidence yet that you can implement it.
 | Transfer | Apply the idea in an unfamiliar situation |
 | Defend | Support a claim against a challenge |
 
-The agent judges your first attempt. The helper records independent work,
-assisted work or a gap to revisit. Two independent successes at least 24 hours
-apart count as retained. A later miss reopens the gap. Pending questions and
-skips give no new evidence. Older records remain under general with their
-existing review dates. Progress stays on the machine where you practice.
+The agent judges your reasoning before hints. The helper records independent
+work, assisted work or a gap to revisit. A later miss reopens the gap.
+Pending questions and skips give no new evidence.
+
+## Speak or type
+
+Use your preferred language. You can think aloud, change your mind mid-sentence
+or dictate an answer without punctuation. The agent checks ambiguous details
+before grading. It can explain a diagram aloud and ask a single short question.
+An algorithm described aloud can show design ability. Implementation credit
+requires checked work.
+
+## Review when it helps
+
+By default, earlier ideas return when the project needs them. A retry bug might
+bring back a prior decision about duplicate payments. Nothing becomes due
+because time passed. Asking for a review once keeps this default.
+
+To opt in, say “space out my reviews” or “review after 2, 5 and 14 days.”
+The first uses 1, 3, 7 and 21 days. Custom intervals replace that sequence.
+The last interval repeats. Say “turn off scheduled reviews” to stop.
+Changing the schedule restarts timing for existing topics and keeps their
+grades. Upgrading clears old automatic dates. No background reminders run.
 
 ## Visual practice
 
@@ -86,7 +104,11 @@ where supported. Only work you share with the agent counts toward progress.
 
 ## Install locally
 
-Requires Python 3.9+, Git and a host that reads agent skills. From this checkout,
+Use a host that can read the skill instructions. Local progress and scheduled
+reviews require Python 3.9+ and Git. Without the helper, guided lessons can
+use the current conversation. Voice support depends on the host.
+
+From this checkout,
 copy the skill into an unused user skill directory. For example on Linux or macOS:
 
 ```sh
@@ -116,7 +138,7 @@ Use these to steer the lesson whenever you want to change direction.
 | hint / skip | Get a clue or pass on this question. |
 | teach | Learn the project step by step, then explain it back. |
 | derive | Design one of the project's decisions from the bare problem. |
-| status / progress | See demonstrated abilities, gaps and review dates. |
+| status / progress | See demonstrated abilities and gaps. |
 | let me implement it | Practice one piece with feedback from tests. |
 | assess me | Check the agreed skills and solve a combined problem. |
 | review | Practice up to three concepts. |
@@ -124,8 +146,8 @@ Use these to steer the lesson whenever you want to change direction.
 | pause / resume | Disable or re-enable this project across sessions. |
 
 The agent chooses when a question is worthwhile. The local helper reserves
-automatic prompts at least 15 minutes apart per project. Strong answers advance
-through 1, 3, 7 and 21 days. Reviews happen when you work or ask, with no timer service.
+automatic questions at least 15 minutes apart per project. This limit only
+controls interruptions. It never schedules practice.
 
 ## Privacy and scope
 

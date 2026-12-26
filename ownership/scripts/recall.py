@@ -12,6 +12,20 @@ DAY = 86400
 INTERVALS = (1, 3, 7, 21)
 
 
+def schedule(value):
+    if value == "off":
+        return []
+    if value == "on":
+        return list(INTERVALS)
+    try:
+        days = [int(part) for part in value.split(",")]
+    except ValueError:
+        days = []
+    if not days or min(days) < 1 or max(days) > 36500:
+        raise argparse.ArgumentTypeError("Use on, off or comma-separated days (1 to 36500)")
+    return days
+
+
 def project_key():
     result = subprocess.run(
         ["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
@@ -40,11 +54,15 @@ def run(db, args, now):
         due INTEGER, last_strong INTEGER, pending INTEGER DEFAULT 0,
         PRIMARY KEY (topic, ability))""")
     if legacy:
-        # Old grades did not say what was tested. Preserve timing without claiming mastery.
+        # Old grades did not say what was tested. Keep the evidence separate from named abilities.
         db.execute("""INSERT INTO topics(topic, ability, evidence, result, streak, due, pending)
             SELECT topic, 'general', evidence, result, streak, due, result='pending'
             FROM legacy_topics""")
         db.execute("DROP TABLE legacy_topics")
+    if "intervals" not in {r["name"] for r in db.execute("PRAGMA table_info(settings)")}:
+        db.execute("ALTER TABLE settings ADD COLUMN intervals TEXT DEFAULT '[]'")
+        # Existing projects also start with scheduling off.
+        db.execute("UPDATE topics SET due=NULL, streak=0, last_strong=NULL")
     action = args.action
     if action in ("pause", "resume"):
         db.execute("UPDATE settings SET paused=?", (action == "pause",))
@@ -54,6 +72,15 @@ def run(db, args, now):
     if action == "init" and args.focus:
         db.execute("UPDATE settings SET focus=?", (args.focus,))
         settings["focus"] = args.focus
+    intervals = json.loads(settings["intervals"])
+    changed = action == "schedule" and intervals != args.intervals
+    if changed:
+        intervals = args.intervals
+    first = now + intervals[0] * DAY if intervals else None
+    if changed:
+        db.execute("UPDATE settings SET intervals=?", (json.dumps(intervals),))
+        db.execute("""UPDATE topics SET streak=0, last_strong=NULL,
+                      due=CASE WHEN result != 'skipped' THEN ? END""", (first,))
     ready = now - settings["last_prompt"] >= 900
     if action in ("ask", "grade"):
         key = (args.topic, getattr(args, "ability", "general"))
@@ -65,22 +92,22 @@ def run(db, args, now):
         db.execute("""INSERT INTO topics(topic, ability, evidence, result, streak, due, pending)
             VALUES (?, ?, ?, 'pending', 0, ?, 1)
             ON CONFLICT(topic, ability) DO UPDATE SET pending=1, due=excluded.due""",
-                   (*key, args.evidence, now + DAY))
+                   (*key, args.evidence, first))
         return {"ask": True}
     if action == "grade":
         if args.result == "skipped" and old and old["result"] != "pending":
             db.execute("UPDATE topics SET pending=0, due=? WHERE topic=? AND ability=?",
-                       (now + DAY, *key))
-            return {"result": "skipped", "review_days": 1}
+                       (first, *key))
+            return {"result": "skipped", "review_days": intervals[0] if intervals else None}
         streak, last = 0, None
-        if args.result == "strong":
+        if intervals and args.result == "strong":
             last = old["last_strong"] if old else None
             streak = old["streak"] if old else 0
-            if last is None or now - last >= DAY:
+            if last is None or now - last >= intervals[min(streak, len(intervals)) - 1] * DAY:
                 streak += 1
                 last = now
-        days = INTERVALS[min(streak, len(INTERVALS)) - 1] if streak else 1
-        due = last + days * DAY if streak else now + DAY
+        days = intervals[min(max(streak, 1), len(intervals)) - 1] if intervals else None
+        due = last + days * DAY if streak else first
         db.execute("""INSERT OR REPLACE INTO topics
             (topic, ability, evidence, result, streak, due, last_strong)
             VALUES (?, ?, ?, ?, ?, ?, ?)""",
@@ -97,6 +124,7 @@ def run(db, args, now):
     else:
         rows = db.execute(query + " ORDER BY due, topic, ability")
     return {"paused": False, "focus": settings["focus"], "ready": ready,
+            "intervals": intervals,
             "topics": [dict(row) for row in rows]}
 
 
@@ -104,6 +132,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--role", required=True, choices=["main", "worker"])
     commands = parser.add_subparsers(dest="action", required=True)
+    commands.add_parser("schedule").add_argument("intervals", type=schedule)
     commands.add_parser("init").add_argument("--focus")
     for action in ("pause", "resume", "status"):
         commands.add_parser(action)

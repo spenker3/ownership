@@ -18,10 +18,11 @@ and learn-while-building lessons, `derivation.md` for design problems the learne
 solves from constraints, `questions.md`, `interview.md` and `visuals.md` for the rest.
 Teach before testing: recall prompts follow the guided Feynman loop in SKILL.md.
 Use `practice.md` for evidence, hands-on work and cumulative assessment.
-The ledger schedules each (topic, ability) separately. Keep legacy general
+Keep review tied to current work. Only schedule by topic and ability after explicit opt-in. Keep legacy general
 records untyped. Test migrations and time boundaries with synthetic state. Keep the decision
 map in the session, never in a second store or the target repo.
 
+Keep the teaching loop usable by speech or text without host-specific tools.
 Check both entry paths after teaching changes. “Use Ownership” alone should
 start a guided lesson. With a build request, it should keep development moving.
 Keep visual selection in SKILL.md and rendering details in the on-demand reference.

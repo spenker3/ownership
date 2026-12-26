@@ -62,8 +62,8 @@ A later reconstruction demonstrates ability without changing project history.
 
 ## Review and assessment
 
-Use status to choose a due ability. Recheck its evidence against current code.
-For a weak concept teach the missing link first. For delayed retrieval, start
+Choose an ability relevant to the work or the learner’s request. Recheck its evidence against current code.
+For a weak concept teach the missing link first. For independent recall, start
 with a fresh situation. Hide the technique and the earlier answer. Rotate among
 these prompts for the same underlying decision.
 
@@ -79,8 +79,7 @@ Use the original ability for a varied recall check. Use transfer when applying
 the idea in a new setting is itself the goal.
 
 For cumulative practice, infer a few essential decisions and abilities from
-the goal. State the scope briefly and let the learner redirect. Default to independent performance. For durable mastery require
-retained evidence for each agreed pair. Test gaps one at a time without hints,
+the goal. State the scope briefly and let the learner redirect. Check independent performance in a fresh scenario. Require delayed evidence only for a requested retention goal. Test gaps one at a time without hints,
 then give one integrated problem. A prior check can cover a pair if its evidence
 still applies. Score only observed work. Report coverage, open gaps and the next
 exercise. Never turn an immediate retry into a delayed check. Stop on request.

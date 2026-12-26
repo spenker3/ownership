@@ -40,7 +40,7 @@ Grade once with the existing ledger, `grade "<label>" <result> "<note>" --abilit
 - **weak:** needed the decision explained. Note starts `explained:`.
 - **skipped:** explicit pass.
 
-Add `after: <label>` for a dependency and `better: ...` for an improvement they proposed. Keep the note to one line with a code or test locator. No raw responses. Reuse the decision's stable label so teaching, review and interviews build on it. On return, `status` shows which decisions are settled. Skip strong ones unless due. A due review adds one new constraint to the settled design instead of re-deriving it.
+Add `after: <label>` for a dependency and `better: ...` for an improvement they proposed. Keep the note to one line with a code or test locator. No raw responses. Reuse the decision's stable label so teaching, review and interviews build on it. On return, `status` shows which decisions are settled. Reopen a settled design when a new constraint matters or review is requested. Change one condition and let the learner adapt it.
 
 ## While building
 

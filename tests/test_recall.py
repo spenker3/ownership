@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-from ownership.scripts.recall import DAY, run
+from ownership.scripts.recall import DAY, run, schedule
 
 SCRIPT = Path(__file__).resolve().parents[1] / "ownership/scripts/recall.py"
 
@@ -64,6 +64,8 @@ class Recall(unittest.TestCase):
     def test_schedule(self):
         db = sqlite3.connect(":memory:")
         self.addCleanup(db.close)
+        with db:
+            run(db, argparse.Namespace(action="schedule", intervals=schedule("on")), 0)
         now = 100 * DAY
         def call(action, result=None):
             args = argparse.Namespace(action=action, focus=None, topic="risk",
@@ -97,6 +99,8 @@ class Recall(unittest.TestCase):
     def test_delayed_recall_and_repair(self):
         db = sqlite3.connect(":memory:")
         self.addCleanup(db.close)
+        with db:
+            run(db, argparse.Namespace(action="schedule", intervals=schedule("on")), 0)
         def grade(at, result):
             with db:
                 run(db, argparse.Namespace(action="grade", topic="design", ability="derive",
@@ -109,7 +113,7 @@ class Recall(unittest.TestCase):
         self.assertEqual(grade(2 * DAY, "weak"), "revisit")
         self.assertEqual(grade(3 * DAY, "strong"), "independent")
 
-    def test_legacy_upgrade_preserves_pause_and_schedule(self):
+    def test_legacy_upgrade_keeps_pause_and_evidence_without_scheduling(self):
         db = sqlite3.connect(":memory:")
         self.addCleanup(db.close)
         db.executescript("""
@@ -126,7 +130,9 @@ class Recall(unittest.TestCase):
         self.assertEqual(call("init", 999)["topics"], [])
         state = call("init", 1000)
         self.assertFalse(state["ready"])
-        row, = state["topics"]
+        self.assertFalse(state["topics"])
+        row, = call("status", 1000)["topics"]
+        self.assertIsNone(row["review_utc"])
         self.assertEqual((row["ability"], row["level"], row["evidence"]),
                          ("general", "independent", "fifo"))
 
@@ -140,3 +146,48 @@ class Recall(unittest.TestCase):
         rows = self.cli("resume")["topics"]
         self.assertEqual({r["ability"]: r["level"] for r in rows},
                          {"explain": "independent", "transfer": "revisit"})
+
+    def test_default_has_no_time_based_review(self):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        def call(action, at):
+            with db:
+                return run(db, argparse.Namespace(action=action, focus=None, topic="retry",
+                           ability="explain", result="strong", evidence="fixture"), at)
+        call("ask", DAY)
+        self.assertIsNone(call("status", DAY)["topics"][0]["review_utc"])
+        for at in (DAY, 10 * DAY):
+            self.assertIsNone(call("grade", at)["review_days"])
+        self.assertEqual(call("init", 500 * DAY)["topics"], [])
+        row, = call("status", 500 * DAY)["topics"]
+        self.assertEqual(row["level"], "independent")
+        self.assertIsNone(row["review_utc"])
+
+    def test_opt_in_custom_and_disable(self):
+        self.cli("grade", "queue", "strong", "fifo", "--ability", "explain")
+        self.assertEqual(self.cli("schedule", "2,6")["intervals"], [2, 6])
+        self.assertEqual(self.cli("init")["intervals"], [2, 6])
+        self.assertEqual(self.cli("init", cwd=self.home)["intervals"], [])
+        self.assertEqual(self.cli("grade", "queue", "strong", "fifo",
+                                  "--ability", "explain")["review_days"], 2)
+        self.assertEqual(self.cli("schedule", "off")["intervals"], [])
+        row, = self.cli("status")["topics"]
+        self.assertIsNone(row["review_utc"])
+        self.assertEqual(row["evidence"], "fifo")
+        self.assertEqual(row["level"], "independent")
+
+    def test_bad_intervals(self):
+        for value in ("", "0", "1,-2", "off,2", "1.5"):
+            with self.assertRaises(argparse.ArgumentTypeError):
+                schedule(value)
+
+    def test_early_practice_does_not_advance_custom_schedule(self):
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        with db:
+            run(db, argparse.Namespace(action="schedule", intervals=[2, 5, 9]), 0)
+        for day, expected in [(0, 2), (1, 2), (2, 5), (5, 5), (7, 9)]:
+            with db:
+                result = run(db, argparse.Namespace(action="grade", topic="retry",
+                             ability="derive", result="strong", evidence="fixture"), day * DAY)
+            self.assertEqual(result["review_days"], expected)
