@@ -1,14 +1,64 @@
-# Visual practice
+# Drawing to teach
 
-Use existing context and one verified example. Avoid extra repo scans, model calls, external assets and elaborate UI. One visual per concept is usually enough. Reuse what is already visible. For explicit “show me”, illustrate directly even during cooldown, without adding an unsolicited quiz.
+Identify what the learner should see. Draw when position, sequence, shape or
+change makes a relationship easier to grasp. A short sentence often works
+better for a definition, a single result or a straightforward decision.
+Respect requests for a drawing or for text only. No quotas. Reuse an existing
+figure when it already shows the point.
 
-- **Predict.** Freeze a timeline or state diagram immediately before the decisive event. Ask one open question in the visual. Hide the outcome until a deliberate reveal or chat reply. In interviews defer the solution until feedback. Never hide facts needed for the development task.
-- **Correct.** Point to the first divergence between the learner's reasoning and the actual trace. Contrast expected and observed states. For a repeated gap, vary one input interactively instead of repeating the explanation.
-- **Experiment.** Let the learner vary one meaningful parameter and inspect the consequence. Label units, assumptions and synthetic data. Verify a boundary and one ordinary result. For example, vary fill costs against a fixed gross return. For concurrent threads, step through interleaved reads and writes.
-- **Walk through.** At an architectural milestone trace one real request, order or event through 3–6 verified components. Label what crosses each boundary. Omit one transition for recall or show the complete path for explanation. Distinguish proposed flows from implemented ones.
+## Choose the simplest useful representation
 
-## Rendering
+| What needs to be visible | Useful form |
+| --- | --- |
+| Event order, overlap, leakage or a race | Aligned timeline with the decision point marked |
+| Ownership, dependencies or a request path | Boxes and labeled arrows tracing one real example |
+| A bug or state transition | Before and after states with the first divergence marked |
+| Exact values or a few alternatives | Small table with units and a shared baseline |
+| A trend, distribution or geometric argument | Labeled plot or sketch with meaningful scales |
+| How one input changes an outcome | Two worked cases, or an interactive control if exploration adds insight |
 
-Prefer a compact text diagram for simple flows or hosts without inline rendering. For richer T3 visuals use self-contained HTML with native controls and CSS or inline SVG. No network, tracking, storage, private values or executable project content. For discrete steps or parameter sweeps, adapt the data block in [the slider template](../assets/experiment.html) in a temporary copy. Use the bundled path directly for the synthetic fee example. Never edit the installed asset or target project for a lesson.
+For example, a synthetic prediction uses only data available at the cutoff.
+A timeline makes the overlap visible.
 
-Use T3 html_preview once, then html_render with the same path or HTML and measured height. Fix meaningful errors only. If unavailable or costly, fall back to a short labeled sketch. Remove temporary files after rendering. Avoid restating the visual in chat. Never assume clicks, hints or reveals were observed. If the learner reports a reveal, apply normal grading rules. Silence stays pending.
+```text
+seconds       0        10       20       30
+              |--------|--------|--------|
+observation   [========]
+forecast               [=================]
+                       ^ decision
+```
+
+The observation ends at 10 seconds. The forecast covers the next 20 seconds.
+For a simple question about the length of that forecast, just say “20 seconds.”
+
+## Fit the visual to the lesson
+
+- **Explain.** Show the whole relationship. Give one short takeaway in words.
+  No question, reveal button or cooldown check is necessary.
+- **Derive or predict.** Show only the known parts and the constraint. Leave
+  the missing step open. Ask once in chat or in the drawing. During interviews,
+  defer solution diagrams until feedback. Never hide essential build findings.
+- **Repair.** Point to the earliest mismatch between the learner's model and
+  a checked trace. Change one input if it exposes the cause. Avoid repeating
+  a diagram that already failed to help.
+- **Explore.** Use interaction only when varying a parameter or stepping through
+  events teaches more than a static view. Check a normal case and a boundary.
+  Treat clicks as private. A reported reveal is help. Silence gives no evidence.
+
+## Render and verify
+
+Use the host's simplest reliable inline format. A compact text sketch works
+well for a short flow. Use a native diagram, chart or self-contained SVG when
+layout matters. On narrow displays simplify labels and reduce branches.
+Use readable contrast and direct labels. Never rely on color alone. Check
+arrow direction, event order, axes, units and values against the source.
+Distinguish actual, proposed and synthetic examples. Inspect rendered output
+when supported. Fall back to a labeled sketch if rendering fails or is costly.
+
+For interactive predictions, adapt [the slider template](../assets/experiment.html)
+in a temporary copy. It includes a synthetic fee example. Where T3 HTML tools
+exist, preview once and render the checked version at the measured height.
+On other hosts use supported inline controls or show two static cases.
+Keep lessons self-contained. No external assets, network, tracking, storage,
+private values or executable project content. Never change the installed asset,
+target project or recall ledger from a visual. Clean up temporary previews.

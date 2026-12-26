@@ -22,5 +22,8 @@ The ledger schedules each (topic, ability) separately. Keep legacy general
 records untyped. Test migrations and time boundaries with synthetic state. Keep the decision
 map in the session, never in a second store or the target repo.
 
-Keep visual guidance in the on-demand reference. The bundled experiment is
+Check both entry paths after teaching changes. “Use Ownership” alone should
+start a guided lesson. With a build request, it should keep development moving.
+Keep visual selection in SKILL.md and rendering details in the on-demand reference.
+Explanatory diagrams never consume a question slot. The bundled experiment is
 self-contained and controls never write to the recall ledger.

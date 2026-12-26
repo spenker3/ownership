@@ -1,8 +1,13 @@
 # Ownership
 
 A coding agent skill for learning to understand and defend the systems you build with AI.
-Ask it to teach a project from the ground up, or keep working while it explains
-and quizzes consequential choices as they happen.
+In a project, say **“Use Ownership.”** The agent starts from the project goal
+and your previous work. It teaches one step, listens to your answer and picks
+what comes next. You can reply in your own words throughout.
+
+With a build request, try “Use Ownership while we add retries.” The agent
+teaches alongside development. A project opt-in works the same way during
+ordinary tasks. A saved pause stays in effect until you ask to resume.
 
 > We selected the best result out of 200 backtests. What evidence would make you trust it on new data?
 
@@ -71,11 +76,13 @@ existing review dates. Progress stays on the machine where you practice.
 
 ## Visual practice
 
-Try “show me how an order moves through this project” or “let me vary the fee
-before revealing net returns.” In T3 the agent can draw a diagram or render an
-interactive experiment inline. Simple prompts stay in text. Visual instructions
-load on demand and automatic questions share the existing cooldown. Controls
-work locally in the diagram. Answer in chat for feedback and review scheduling.
+The agent can draw a timeline to show overlapping events, trace a request
+through components or plot how a parameter changes an outcome. It chooses a
+drawing when the relationship is easier to see that way. Simple explanations
+stay in words. You can ask for a drawing or text only at any point.
+
+Drawings do not trigger extra quizzes. Interactive examples use local controls
+where supported. Only work you share with the agent counts toward progress.
 
 ## Install locally
 
@@ -99,9 +106,9 @@ To make that rule hold, put the following in your user-level agent instructions:
 > it, and only when the prompt or the project's AGENTS.md or CLAUDE.md opts in.
 > Delegated agents, swarm workers and background tasks skip it and its storage.
 
-## Use
+## Optional shortcuts
 
-Ask naturally or use the host's skill invocation, e.g. `$ownership review`.
+Use these to steer the lesson whenever you want to change direction.
 
 | Request | Effect |
 | --- | --- |

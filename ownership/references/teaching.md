@@ -65,7 +65,7 @@ Each check is one pass of teach-back, probe one gap, scaffold, re-explain and tr
 
 Later questions should reuse earlier ideas, so recall builds into one coherent picture. For example, after features and the split are taught, ask why a feature computed over the whole day would make validation look better than the leaderboard.
 
-Let the learner steer with "next", "slower", "deeper", "skip" or "quiz me". One step per turn unless they ask for more. Offer a short text sketch or a [visual](visuals.md) when timing or flow is easier to see than read.
+Let the learner steer with "next", "slower", "deeper", "skip" or "quiz me". One step per turn unless they ask for more. Draw a [visual](visuals.md) when it makes the relationship easier to follow.
 
 ## Trace a worked example
 
@@ -83,4 +83,4 @@ For each reported number, teach how it was measured, how to reproduce it, its ba
 
 Optionally end with a cumulative Feynman check: ask the learner to explain the whole project in two minutes to someone outside the field, then name what held up and probe the most important gap or unsupported claim. Scaffold it if needed and have them re-explain that part in their own words. Only then offer a revised version that stays true to the evidence. If a résumé bullet exists, compare it to the evidence.
 
-Grade only the primary ability tested with `grade` and `--ability`, once per checkpoint, based on the teach-back before any scaffold, using the stable labels from the lesson. Untaught parts are not graded. If the learner stops early, say which part comes next. When they return, use `status` to recall what was tested, briefly review weak items and resume from where they choose. Offer an [interview](interview.md) once the learner can explain the basics.
+Grade only the primary ability tested with `grade` and `--ability`, once per checkpoint, based on the teach-back before any scaffold, using the stable labels from the lesson. Untaught parts are not graded. If the learner stops early, say which part comes next. When they return, use `status` to recall what was tested, briefly review weak items and resume from where they choose. If the goal is interview readiness, move into [interview practice](interview.md) once the learner can explain the basics.

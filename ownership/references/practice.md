@@ -78,8 +78,8 @@ orders. Later remove an identifier, then combine late events with retries.
 Use the original ability for a varied recall check. Use transfer when applying
 the idea in a new setting is itself the goal.
 
-For “assess me”, agree on a short set of essential decisions and abilities
-from the goal. Default to independent performance. For durable mastery require
+For cumulative practice, infer a few essential decisions and abilities from
+the goal. State the scope briefly and let the learner redirect. Default to independent performance. For durable mastery require
 retained evidence for each agreed pair. Test gaps one at a time without hints,
 then give one integrated problem. A prior check can cover a pair if its evidence
 still applies. Score only observed work. Report coverage, open gaps and the next
